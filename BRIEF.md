@@ -4,7 +4,7 @@
 **Format:** Half-day build (~3–4 focused hours) + packaging
 **Default demo case:** Adobe (acquirer) + Figma (target)
 **Positioning:** A strategy + tech consulting due-diligence tool — not a chatbot demo. Built for resume, portfolio, and GitHub.
-**Scope note:** Toned down from the original full-platform brief on 2026-12-17 (Raj's call). Substance kept, surface cut.
+**Scope note:** Toned down from the original full-platform brief on 2026-12-17 (Raj's call). Substance kept, surface cut. Antigravity added back the same day as the final design-polish pass only.
 
 ---
 
@@ -64,11 +64,12 @@ That's it. No charts view, no integration-plan view (the 100-day outlook lives a
 
 | Who | Owns |
 |---|---|
-| **Raj** | Product decisions, rubric approval, checkpoint reviews, README narrative, LinkedIn post. Must be able to explain every architectural choice in an interview. |
-| **Codex** | The whole build: scaffold, EDGAR ingestion, agents, evidence ledger, dashboard, tests. One tool, sequential phases, commit between each. |
-| **Muse** | Brief/spec, GitHub setup help, checkpoint reviews, portfolio packaging. |
+| **Muse (PM)** | Manages everything: the plan, sequencing, writing/handing off prompts, checkpoint reviews (numbers vs filings, memo quality, citation coverage), all GitHub work, deploy + portfolio packaging support. Raj never has to track where things stand — Muse does. |
+| **Codex (development)** | All development: scaffold, EDGAR ingestion, agents, evidence ledger, dashboard, tests. Sequential phases, commit between each. |
+| **Antigravity (design)** | Final pass only, after the app works end to end: visual design polish to make it look awesome — typography, spacing, motion, micro-interactions — plus browser verification with screenshots. UI/styling only, never data logic. |
+| **Raj** | Decisions and checkpoints only: rubric approval, API key in `.env`, reviewing each checkpoint, README narrative, LinkedIn post. Must be able to explain every architectural choice in an interview. |
 
-Antigravity is out of the lite scope. If the UI needs a polish pass later, that's a separate decision.
+**Rule:** Codex and Antigravity never edit the same files at the same time. Codex finishes and commits before Antigravity starts.
 
 ---
 
@@ -76,7 +77,7 @@ Antigravity is out of the lite scope. If the UI needs a polish pass later, that'
 
 ### Phase 0 — Setup (20 min, Raj + Muse)
 - [x] Create GitHub repo `ai-acquisition-war-room` (name picked by Raj, 2026-12-17) — live at https://github.com/rajaware26/ai-acquisition-war-room (public, empty)
-- [ ] Drop this brief into the repo as `BRIEF.md`
+- [x] Drop this brief into the repo as `BRIEF.md` — done 2026-12-17, first commit "Add build brief (lite scope)"
 - [x] Pick LLM provider — **OpenAI** (Raj, 2026-12-17); API key into `.env` (never committed, never pasted in chat)
 - [ ] Raj approves scorecard weights
 
@@ -101,7 +102,13 @@ Antigravity is out of the lite scope. If the UI needs a polish pass later, that'
 - [ ] Basic loading/empty states; responsive down to mobile
 - [ ] **Checkpoint: full click-through works end to end**
 
-### Phase 4 — Ship + package (45 min, Codex + Raj)
+### Phase 4 — Design pass (45–60 min, Antigravity)
+- [ ] Visual polish per Section 2: dark command center, typography hierarchy, spacing, card design, subtle motion
+- [ ] Citation chips + evidence excerpts polished; score bars animated; verdict banner emphasis
+- [ ] Browser verification: click through all 3 views, desktop + mobile widths, screenshots of each
+- [ ] **Checkpoint: Raj screenshots it. Would you post this on LinkedIn? If not, one more polish pass.**
+
+### Phase 5 — Ship + package (45 min, Codex + Raj)
 - [ ] Tests green; one-command local run documented
 - [ ] Deploy to Vercel; live demo works keyless
 - [ ] README: problem → screenshots → architecture → evidence/citation design → scorecard → sample memo → limitations → "at client scale"
@@ -140,6 +147,19 @@ Deliver:
 6. Dashboard: single-page Next.js app, three tabbed views — Verdict (banner, confidence, 5 score bars, side-by-side financials), War Room (argument cards, citation chips opening evidence excerpts), Memo & Evidence (rendered memo + searchable evidence table with filing links). Dark command-center theme per BRIEF.md. Responsive to mobile. Basic loading/empty states.
 
 Constraints: agents may only use facts in the cached filing data — missing evidence gets stated, never invented. Tone: senior strategy consultant, specific and quantified, no AI filler. Stop after Phase 3, run tests + coverage, show me the memo and confirm every view renders from cache.
+```
+
+### Antigravity Prompt — Design pass + browser verification
+```text
+Read BRIEF.md Section 2 (dashboard design). This Next.js app is functionally complete; your job is the final design pass: make it look like a premium consulting command center and verify it in a real browser.
+
+Do:
+1. Visual polish: near-black navy background, off-white text, one electric accent, Adobe/Figma accent colors used sparingly. Typography hierarchy, spacing, card design, subtle transitions. Animated score bars. Citation chips and evidence excerpts polished. No generic purple gradients, no stock imagery.
+2. Micro-interactions: tab transitions, hover states, verdict banner emphasis.
+3. Browser verification: click through all three views (Verdict, War Room, Memo & Evidence), check desktop and mobile widths, capture screenshots of each view, fix any layout/console issues.
+4. Report back with screenshots and a list of visual changes made.
+
+Do not change data logic, agent code, or API routes. UI and styling only.
 ```
 
 ### Final review prompt
